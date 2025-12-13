@@ -21,7 +21,6 @@ router.route('/')
 router.get('/admin/all', protect, admin, getAllOrders);
 router.put('/:id/status', protect, admin, updateOrderStatus);
 
-// Single Order (Must be last to avoid conflict with /admin/all if using id params loosely, though here 'admin/all' is distinct)
 router.route('/:id')
   .get(protect, getOrderById);
 
