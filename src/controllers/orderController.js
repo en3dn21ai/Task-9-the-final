@@ -47,12 +47,11 @@ exports.createOrder = asyncHandler(async (req, res) => {
     await sendEmail({
       email: req.user.email,
       subject: 'Order Confirmation',
-      html: message, // Use HTML for better formatting
-      message: `Thank you for your order! ID: ${createdOrder._id}` // Fallback text
+      html: message,
+      message: `Thank you for your order! ID: ${createdOrder._id}`
     });
   } catch (error) {
     console.error('Order confirmation email failed:', error);
-    // Don't fail the request if email fails, just log it
   }
 
   res.status(201).json({ success: true, order: createdOrder });
