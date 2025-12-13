@@ -40,10 +40,9 @@ exports.updateUserProfile = asyncHandler(async (req, res) => {
   user.name = req.body.name || user.name;
   user.email = req.body.email || user.email;
   user.phone = req.body.phone || user.phone;
-  // Avatar handling would go here if file uploaded (similar to products)
   
   if (req.body.password) {
-    user.password = req.body.password; // Will be hashed by pre-save hook
+    user.password = req.body.password;
   }
 
   const updatedUser = await user.save();
@@ -80,7 +79,6 @@ exports.updateUserAddress = asyncHandler(async (req, res) => {
     isDefault: req.body.isDefault || false
   };
 
-  // If new address is set as default, unset previous default
   if (newAddress.isDefault) {
     user.addresses.forEach(addr => {
       addr.isDefault = false;
