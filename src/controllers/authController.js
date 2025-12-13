@@ -165,7 +165,7 @@ exports.resetPassword = asyncHandler(async (req, res) => {
 
   // Set new password
   user.password = req.body.password;
-  await user.save(); // Pre-save hook will hash it
+  await user.save();
 
   // Remove used token
   await tokenDoc.deleteOne();
