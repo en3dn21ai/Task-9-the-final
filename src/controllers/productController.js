@@ -165,10 +165,6 @@ exports.createProductReview = asyncHandler(async (req, res) => {
     }
   }
 
-  // We need to store reviews in the Review model ideally, but the Product model usually
-  // keeps a summary or we create a Review document. 
-  // Based on your Review Model, we should create a Review document here.
-  
   const Review = require('../models/Review');
   
   await Review.create({
