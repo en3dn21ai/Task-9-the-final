@@ -7,7 +7,7 @@ const {
   updateProduct,
   deleteProduct,
   getCategories,
-  createProductReview // Implemented in productController previously
+  createProductReview
 } = require('../controllers/productController');
 
 const { getProductReviews } = require('../controllers/reviewController');
